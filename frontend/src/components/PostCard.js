@@ -15,7 +15,7 @@ function PostCard({ post, onRefresh }) {
 
   const handleLike = async () => {
     try {
-      await axios.put(`http://localhost:5000/api/posts/${post._id}/like`, {}, {
+      await axios.put(`${process.env.REACT_APP_API_URL || 'http://localhost:5000'}/api/posts/${post._id}/like`, {}, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       onRefresh();
@@ -27,7 +27,7 @@ function PostCard({ post, onRefresh }) {
   const handleComment = async () => {
     if (!comment) return;
     try {
-      await axios.post(`http://localhost:5000/api/posts/${post._id}/comment`,
+      await axios.post(`${process.env.REACT_APP_API_URL || 'http://localhost:5000'}/api/posts/${post._id}/comment`,
         { text: comment },
         { headers: { Authorization: `Bearer ${user.token}` } }
       );
@@ -49,7 +49,7 @@ function PostCard({ post, onRefresh }) {
         {post.imageUrl && (
           <Box sx={{ mt: 1 }}>
             <img
-              src={`http://localhost:5000${post.imageUrl}`}
+              src={`${process.env.REACT_APP_API_URL || 'http://localhost:5000'}${post.imageUrl}`}
               alt="post"
               style={{ width: '100%', borderRadius: 8 }}
             />

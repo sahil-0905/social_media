@@ -7,12 +7,16 @@ const path = require('path');
 dotenv.config();
 
 const app = express();
+
 app.use(cors({
-  origin: 'https://social-media-sable-three.vercel.app/'
+  origin: [
+    'https://social-media-sable-three.vercel.app',
+    'http://localhost:3000'
+  ],
+  credentials: true
 }));
 
 // Middlewares
-app.use(cors());
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
